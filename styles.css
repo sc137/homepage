@@ -94,6 +94,10 @@ blockquote { border-left: 3px solid var(--rule); margin: 1.5rem 0; padding: .2re
 .entry-list li:first-child { border-top: 1px solid var(--rule); }
 .entry-list .entry-title { font-weight: 600; display: block; }
 .entry-list p { color: var(--muted); font-size: .95rem; margin: .2rem 0 0; }
+.copy-url-button { margin-left: .25rem; padding: 0 .15rem; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .82em; line-height: inherit; text-decoration: underline dotted; text-underline-offset: .16em; cursor: pointer; }
+.copy-url-button:hover { color: var(--link); text-decoration-style: solid; }
+.copy-url-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.copy-url-status { color: var(--good); font-size: .85em; }
 .byline, .eyebrow { font-size: .8rem; color: var(--muted); }
 .signature { font-family: "Dancing Script", cursive; font-size: 1.8rem; }
 .toc { padding: .9rem 1rem; border-left: 2px solid var(--rule); margin: 1.5rem 0; }

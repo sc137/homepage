@@ -26,7 +26,7 @@
   <h1>Projects</h1>
   <p class="lede">Small utilities, experiments, and software for everyday use and teaching.</p>
   <ul class="entry-list">
-    <li><a class="entry-title" href="https://sc137.github.io/Podcaster-by-Muse/" target="_blank" rel="noopener norefferr">Podcaster</a><p>No account, no tracking, and no backend. Just a cute podcast player that lives entirely on your device.</p></li>
+    <li><a class="entry-title" href="https://sc137.github.io/Podcaster-by-Muse/" target="_blank" rel="noopener norefferr">Podcaster</a><p>No account, no tracking, and no backend. Just a cute podcast player that lives entirely on your device. You can <a id="opml-feed-url" href="https://gist.githubusercontent.com/sc137/c53ab8d069eaf054093cf2c19706e60e/raw/subscriptions.opml" target="_blank" rel="noopener norefferr">Subscribe to my public OPML feed</a> by pasting its URL in the settings. <button class="copy-url-button" id="copy-opml-url" type="button" aria-describedby="copy-opml-status">Copy URL</button> <span id="copy-opml-status" class="copy-url-status" role="status" aria-live="polite"></span></p></li>
     <li><a class="entry-title" href="https://sc137.github.io/beyond-the-headlines/" target="_blank" rel="noopener norefferr">Beyond the Headlines Pocast</a><p>An AI automated news deconstruction podcast released on Sundays and Thursdays.</p></li>
     <li><a class="entry-title" href="https://sc137.github.io/CommanderLifeTracker/" target="_blank" rel="noopener noreferrer">Commander Life Tracker</a><p>A Magic: The Gathering Commander life tracker.</p></li>
     <li><a class="entry-title" href="https://sc137.github.io/tippy/" target="_blank" rel="noopener noreferrer">Tippy</a><p>A single-page tip calculator designed for a phone.</p></li>
@@ -48,5 +48,19 @@
   <p><a href="../">cantus.us</a> · &copy; 2027 Sable Cantus</p>
   <p class="last-updated">Last updated: <time datetime="2026-11-06">November 6, 2026</time></p>
 </footer>
+<script>
+  const opmlFeedLink = document.getElementById("opml-feed-url");
+  const copyOpmlButton = document.getElementById("copy-opml-url");
+  const copyOpmlStatus = document.getElementById("copy-opml-status");
+
+  copyOpmlButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(opmlFeedLink.href);
+      copyOpmlStatus.textContent = "URL copied.";
+    } catch {
+      copyOpmlStatus.textContent = "Could not copy. Use the feed link to copy the URL.";
+    }
+  });
+</script>
 </body>
 </html>
